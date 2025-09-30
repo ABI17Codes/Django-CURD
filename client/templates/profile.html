@@ -1,0 +1,33 @@
+{% extends 'base.html' %} {% block content %}
+<div class="min-h-screen flex flex-col">
+  <!-- Main Content -->
+  <main class="flex-grow container mx-auto p-6 space-y-6">
+    <section>
+      <h2 class="text-2xl font-semibold mb-2">Name</h2>
+      <p class="text-lg">{{ name }}</p>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-semibold mb-2">Address</h2>
+      <p class="text-lg">
+        {{ address.city }}, {{ address.state }}, {{ address.country }}
+      </p>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-semibold mb-2">Hobbies</h2>
+      <ul class="list-disc pl-5 space-y-1 text-lg">
+        {% for h in hobbies %}
+        <li>{{ h }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    <h1>Profile</h1>
+    <h1>ABISHEK S</h1>
+    <a href="{% url 'about' %}">GO-TO ABOUT PAGE</a>
+    <br />
+    <a href="{% url 'home' %}">GO-TO HOME PAGE</a>
+    <br />
+  </main>
+</div>
+{% endblock %}
